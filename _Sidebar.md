@@ -3,16 +3,17 @@
 ## Introduction
 
 * [[MillenniumDB|Home]]
-* [[Setup]]
-* [[Models]]
 
----
+## Getting started
+
+* [[Setup]]
+* [[Docker]]
+* [[Creating and running a database]]
+* [[Database models]]
 
 ## Tensors
 
 * [[Working with tensors]]
-
----
 
 ## GQL docs
 
@@ -25,3 +26,4 @@
 * [[Quantified path patterns|GQL Quantified path patterns]]
 * [[Path pattern prefix|GQL Path pattern prefix]]
 * [[Types|GQL Types]]
+* [[Path binding|GQL Path binding]]
