@@ -32,8 +32,8 @@ brew install cmake ncurses openssl@3 icu4c
 Clone this repository, enter the repository root directory and set `MDB_HOME`:
 
 ```bash
-git clone git@github.com:MillenniumDB/MillenniumDB-Dev.git
-cd MillenniumDB-Dev
+git clone git@github.com:MillenniumDB/MillenniumDB.git
+cd MillenniumDB
 export MDB_HOME=$(pwd)
 ```
 
