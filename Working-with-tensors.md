@@ -53,8 +53,8 @@ PREFIX ex: <http://example.com/>
 CREATE HNSW INDEX "my_index" WITH {
     "predicate"     = ex:embedding,
     "dimension"     = 1433,
-    "maxCandidates" = 16,
-    "maxEdges"      = 128,
+    "maxCandidates" = 128,
+    "maxEdges"      = 16,
     "metric"        = "cosineDistance"
 }
 ```
@@ -64,8 +64,8 @@ CREATE HNSW INDEX "my_index" WITH {
 CREATE HNSW INDEX "my_index" WITH {
     "property"      = "embedding",
     "dimension"     = 1433,
-    "maxCandidates" = 16,
-    "maxEdges"      = 128,
+    "maxCandidates" = 128,
+    "maxEdges"      = 16,
     "metric"        = "cosineDistance"
 }
 ```
