@@ -79,8 +79,8 @@ curl -H "Content-Type:application/sparql-update" \
             CREATE HNSW INDEX \"my_index\" WITH { \
                 \"predicate\"     = ex:embedding, \
                 \"dimension\"     = 1433, \
-                \"maxCandidates\" = 16, \
-                \"maxEdges\"      = 128, \
+                \"maxCandidates\" = 128, \
+                \"maxEdges\"      = 16, \
                 \"metric\"        = \"cosineDistance\" \
             }" \
     -X POST http://localhost:1234/update
@@ -92,8 +92,8 @@ curl \
     --data "CREATE HNSW INDEX \"my_index\" WITH { \
                 \"property\"      = \"embedding\", \
                 \"dimension\"     = 1433, \
-                \"maxCandidates\" = 16, \
-                \"maxEdges\"      = 128, \
+                \"maxCandidates\" = 128, \
+                \"maxEdges\"      = 16, \
                 \"metric\"        = \"cosineDistance\" \
             }" \
     -X POST http://localhost:1234
