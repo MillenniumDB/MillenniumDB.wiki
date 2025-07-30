@@ -32,7 +32,7 @@ In this query, we pass a mathematical expression.
 RETURN (1 + 2 + 3 + 4) / 4
 ```
 
-In this query, we pass an string.
+In this query, we pass a string.
 
 ```txt
 RETURN "Hello GQL!"
@@ -46,15 +46,45 @@ RETURN 100 AS number, "Hello GQL!" AS message
 
 These examples only return constants, which does not seem to be that useful. To search for nodes and edges in the graph database, we need the statement `MATCH`.
 
-### Group By
+## GROUP BY
 
-The return statement can also contain a group by clause. This clause groups the records by a value.
+The return statement can also contain a group by clause. This clause groups the records by the specified items. The items in the group by clause are called grouping elements.
 
-For example, in this query we obtain the average age of authors for each location.
+For a query that contains a group by clause to be valid, for each return item we have two cases:
+
+* The alias of the return item is a grouping element.
+* The alias of the return item is not a grouping element and the return item contains only aggregate functions or variables that are grouping elements.
+
+Also, a query that has simply an asterisk (*) in the return statement cannot contain a group by clause.
+
+### Examples
+
+For example, in this query we obtain the average age of authors for each location. The GQL Standard does not allow grouping by a property like `a.location`, so we need to use an alias like `location`.
 
 ```txt
 MATCH (a:Author)
 RETURN a.location AS location, AVG(a.age) GROUP BY location
+```
+
+We can also group by an element pattern. In this query, we group by the node variable `a` to get the number of books published by each author.
+
+```txt
+MATCH (a:Author)-[:Published]->
+RETURN a.name, COUNT(*) AS n_published GROUP BY a
+```
+
+The following query is not valid, because `a.age` it does not have an alias, it is not an aggregate function and `a` is not a grouping element.
+
+```txt
+MATCH (a:Author)
+RETURN a.age GROUP a.name
+```
+
+And this query is also invalid since the return statement has an asterisk and the group by clause.
+
+```txt
+MATCH (a:Author)
+RETURN * GROUP a
 ```
 
 ## MATCH

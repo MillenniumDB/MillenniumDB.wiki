@@ -21,7 +21,6 @@ These features are not supported. The list follows the same order as in the GQL 
   * Graph pattern binding table
   * Insert graph pattern
   * Yield clause
-  * Group by clause
 * Object references
 * Type elements
 * Predicates

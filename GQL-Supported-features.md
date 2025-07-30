@@ -53,6 +53,7 @@ These statements are supported.
 * Return statement
   * The return statement can contain a list of expressions or the `*` symbol.
   * Supports `DISTINCT` and `ALL`.
+  * Supports the group by clause
 
 ## Expression
 
