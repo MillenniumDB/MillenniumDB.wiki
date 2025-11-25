@@ -34,6 +34,7 @@
 
 * [[Data Model|Quad Model]]
 * [[Query Language|MQL]]
+* [[Updates|MQL Updates]]
 
 ## RDF docs
 
